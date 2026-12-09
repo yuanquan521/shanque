@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国学启蒙 · Day 2 · 天地万物与身体</title>
+  <style>
+    :root {
+      --paper: #fbf7ee;
+      --paper-card: #fffdf8;
+      --paper-warm: #f3ead8;
+      --ink: #2c2621;
+      --ink-soft: #5c5146;
+      --cinnabar: #c84b31;
+      --cinnabar-dark: #a93b24;
+      --cinnabar-soft: #fae7e2;
+      --bamboo: #2f6b4b;
+      --bamboo-soft: #e6f2eb;
+      --amber: #c7781c;
+      --amber-soft: #fdf0d5;
+      --line: #e2d5be;
+      --shadow-card: 0 8px 24px rgba(56, 39, 20, 0.07);
+      --shadow-float: 0 12px 28px rgba(56, 39, 20, 0.11);
+      --radius-card: 16px;
+      --radius-inner: 12px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-kai: "STKaiti", "KaiTi", "Kaiti SC", "DFKai-SB", "Noto Serif SC", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar-dark);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cinnabar);
+      outline-offset: 2px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(217, 138, 43, 0.08), transparent 34%),
+        radial-gradient(circle at 90% 88%, rgba(47, 107, 75, 0.08), transparent 36%),
+        var(--paper);
+      min-height: 100vh;
+      line-height: 1.65;
+      scrollbar-color: #d4c3a7 var(--paper);
+    }
+
+    .ui-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--cinnabar);
+      color: #fff;
+      font-family: var(--font-kai);
+      font-size: 26px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(200, 75, 49, 0.22);
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--paper-warm);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--paper-card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(44, 38, 33, 0.08);
+    }
+
+    .char-ribbon {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .char-pill {
+      position: relative;
+      border: 2px solid var(--line);
+      background: var(--paper-card);
+      border-radius: var(--radius-card);
+      padding: 10px 4px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .char-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+    }
+
+    .char-pill.active {
+      border-color: var(--cinnabar);
+      background: var(--cinnabar-soft);
+      transform: translateY(-2px);
+    }
+
+    .char-pill .glyph {
+      font-family: var(--font-kai);
+      font-size: 40px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .char-pill.active .glyph {
+      color: var(--cinnabar-dark);
+    }
+
+    .char-pill .py {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .char-pill.done::after {
+      content: "✓";
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bamboo);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .surface-card {
+      background: var(--paper-card);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .evo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .evo-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-tab {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-inner);
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .step-tab small {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    .step-tab.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #6e3f06;
+    }
+
+    .canvas-box {
+      position: relative;
+      height: 318px;
+      border-radius: var(--radius-inner);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .canvas-box.ancient-mode {
+      background: radial-gradient(circle at 50% 45%, #f7ebd3, #ead7b5);
+    }
+
+    .stage-svg {
+      width: 248px;
+      height: 248px;
+      display: block;
+    }
+
+    .stage-enter {
+      animation: stageReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes stageReveal {
+      from {
+        opacity: 0.25;
+        transform: scale(0.94);
+        filter: blur(2px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .stage-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      min-height: 30px;
+    }
+
+    .tianzige {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      background: #fff;
+      border: 4px solid var(--cinnabar);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(200, 75, 49, 0.1);
+      animation: popIn 0.42s cubic-bezier(0.22, 1.22, 0.36, 1);
+    }
+
+    .tianzige::before,
+    .tianzige::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .tianzige::before {
+      inset: 0;
+      border-top: 2px dashed rgba(200, 75, 49, 0.38);
+      top: 50%;
+      height: 0;
+    }
+
+    .tianzige::after {
+      inset: 0;
+      border-left: 2px dashed rgba(200, 75, 49, 0.38);
+      left: 50%;
+      width: 0;
+    }
+
+    .tianzige-diag {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .modern-char {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-kai);
+      font-size: 186px;
+      line-height: 1;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .ancient-stroke {
+      fill: none;
+      stroke: #4c3322;
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ancient-stroke.delay-1 { animation-delay: 0.18s; }
+    .ancient-stroke.delay-2 { animation-delay: 0.36s; }
+
+    .ancient-fill-pop {
+      opacity: 0;
+      animation: fadePop 0.45s ease 0.35s forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.78); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes beatHeart {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.07); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes waveShift {
+      0%, 100% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+    }
+
+    @keyframes bounceBall {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-11px) scale(1.04); }
+    }
+
+    @keyframes blinkEye {
+      0%, 84%, 100% { transform: scaleY(1); }
+      92% { transform: scaleY(0.15); }
+    }
+
+    @keyframes kickBall {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(14px) translateY(-10px); }
+    }
+
+    @keyframes growSprout {
+      0%, 100% { transform: scaleY(0.92); }
+      50% { transform: scaleY(1.08); }
+    }
+
+    @keyframes cardBurst {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-float { animation: floatSlow 2.6s ease-in-out infinite; transform-origin: center; }
+    .anim-beat { animation: beatHeart 1.3s ease-in-out infinite; transform-origin: center; }
+    .anim-sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 60px 92px; }
+    .anim-twinkle { animation: twinkle 1.8s ease-in-out infinite; transform-origin: center; }
+    .anim-wave { animation: waveShift 2s ease-in-out infinite; }
+    .anim-bounce { animation: bounceBall 1.6s ease-in-out infinite; transform-origin: center; }
+    .anim-blink { animation: blinkEye 2.8s ease-in-out infinite; transform-origin: 60px 60px; }
+    .anim-kick { animation: kickBall 1.5s ease-in-out infinite; }
+    .anim-grow { animation: growSprout 2s ease-in-out infinite; transform-origin: 70px 92px; }
+
+    .evo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--amber);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--cinnabar-dark);
+      border-color: var(--cinnabar-dark);
+    }
+
+    .btn-bamboo {
+      background: var(--bamboo);
+      border-color: var(--bamboo);
+      color: #fff;
+    }
+
+    .btn-bamboo.learned {
+      background: var(--bamboo-soft);
+      border-color: var(--bamboo-soft);
+      color: var(--bamboo);
+    }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .char-headline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .char-big {
+      font-family: var(--font-kai);
+      font-size: 92px;
+      line-height: 1;
+      color: var(--cinnabar);
+    }
+
+    .char-meta .pinyin {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .char-meta .strokes {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .speak-btn {
+      border: 2px solid var(--amber);
+      background: var(--amber-soft);
+      color: #6e3f06;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .section-block {
+      margin-top: 18px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .rhyme-box {
+      background: var(--amber-soft);
+      border-radius: var(--radius-inner);
+      padding: 15px 18px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #633804;
+      line-height: 1.5;
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 19px;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+
+    .mini-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .mini-box {
+      background: var(--paper);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-inner);
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .mini-box:hover {
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+
+    .mini-box.active {
+      border-color: var(--cinnabar);
+      background: var(--cinnabar-soft);
+    }
+
+    .mini-box svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .mini-box .mini-char {
+      font-family: var(--font-kai);
+      font-size: 44px;
+      line-height: 56px;
+      color: var(--ink);
+    }
+
+    .mini-box span {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .mini-box.active span {
+      color: var(--cinnabar-dark);
+    }
+
+    .phrases-section {
+      margin-top: 30px;
+    }
+
+    .phrases-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .phrases-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .phrases-tip {
+      font-size: 16px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .phrase-item {
+      border: none;
+      background: var(--paper-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px 16px 20px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .phrase-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .phrase-item.speaking {
+      background: var(--cinnabar-soft);
+      animation: cardBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phrase-anim-stage {
+      width: 176px;
+      height: 132px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .phrase-anim-stage svg {
+      width: 176px;
+      height: 132px;
+      display: block;
+    }
+
+    .phrase-py {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .phrase-word {
+      font-family: var(--font-kai);
+      font-size: 46px;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+    }
+
+    .phrase-word .hl {
+      color: var(--cinnabar);
+    }
+
+    .phrase-formula {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .phrase-desc {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 2px 0 4px;
+    }
+
+    .phrase-play-tag {
+      font-size: 15px;
+      font-weight: 700;
+      color: #6e3f06;
+      background: var(--amber-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-panel {
+      display: none;
+    }
+
+    .quiz-panel.active {
+      display: block;
+    }
+
+    .learn-panel.hidden {
+      display: none;
+    }
+
+    .quiz-card {
+      max-width: 780px;
+      margin: 20px auto 0;
+      text-align: center;
+    }
+
+    .quiz-picture {
+      width: 220px;
+      height: 220px;
+      margin: 10px auto;
+      background: var(--paper);
+      border-radius: var(--radius-card);
+      display: grid;
+      place-items: center;
+    }
+
+    .quiz-question {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 14px 0 20px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt {
+      border: 2px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-card);
+      padding: 20px 10px;
+      font-family: var(--font-kai);
+      font-size: 84px;
+      line-height: 1.1;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      transform: translateY(-3px);
+      border-color: var(--amber);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--bamboo);
+      background: var(--bamboo-soft);
+      color: var(--bamboo);
+      animation: popIn 0.35s ease;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--cinnabar);
+      background: var(--cinnabar-soft);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .quiz-feedback {
+      min-height: 36px;
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .footer-tip {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 960px) {
+      .char-ribbon {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .phrases-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 14px 14px 36px;
+      }
+      .brand h1 {
+        font-size: 22px;
+      }
+      .char-ribbon {
+        gap: 8px;
+        margin: 14px 0 16px;
+      }
+      .char-pill {
+        padding: 7px 2px 6px;
+        border-radius: 12px;
+      }
+      .char-pill .glyph {
+        font-size: 30px;
+      }
+      .char-pill .py {
+        font-size: 12px;
+      }
+      .step-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .canvas-box {
+        height: 270px;
+      }
+      .stage-svg {
+        width: 215px;
+        height: 215px;
+      }
+      .tianzige {
+        width: 200px;
+        height: 200px;
+      }
+      .modern-char {
+        font-size: 150px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">天</div>
+        <div>
+          <h1>国学启蒙 · Day 2</h1>
+          <p>天地田野与身体 · 大字看演变 · 词组看动画</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="progress-pill" id="progressPill">已认识 0 / 10 个字</div>
+        <div class="mode-switch" role="tablist" aria-label="学习模式">
+          <button class="mode-btn active" id="btnModeLearn" role="tab" aria-selected="true">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            认字学习
+          </button>
+          <button class="mode-btn" id="btnModeQuiz" role="tab" aria-selected="false">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            找字小游戏
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="char-ribbon" id="charRibbon" aria-label="今日十个汉字"></nav>
+
+    <section class="learn-panel" id="learnPanel">
+      <div class="stage-grid">
+        <section class="surface-card" aria-label="字形演化动画">
+          <div class="evo-header">
+            <h2 class="evo-title">看！这个字是怎么变出来的</h2>
+            <button class="btn btn-primary" id="btnPlayEvo">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>看它怎么变</span>
+            </button>
+          </div>
+
+          <div class="step-tabs" id="stepTabs">
+            <button class="step-tab active" data-step="0">1. 看图画<small>实物样子</small></button>
+            <button class="step-tab" data-step="1">2. 甲骨文<small>三千年前</small></button>
+            <button class="step-tab" data-step="2">3. 小篆<small>圆润规整</small></button>
+            <button class="step-tab" data-step="3">4. 楷书<small>今天的字</small></button>
+          </div>
+
+          <div class="canvas-box" id="canvasBox">
+            <div id="stageRender"></div>
+          </div>
+
+          <div class="stage-caption" id="stageCaption" aria-live="polite"></div>
+
+          <div class="evo-controls">
+            <div style="display:flex; gap:10px;">
+              <button class="btn" id="btnPrev">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                上一个
+              </button>
+              <button class="btn" id="btnNext">
+                下一个
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <button class="btn btn-bamboo" id="btnMarkLearned">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>我认识这个字啦</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="surface-card info-panel" aria-label="汉字讲解">
+          <div>
+            <div class="info-top">
+              <div class="char-headline">
+                <div class="char-big" id="infoChar">天</div>
+                <div class="char-meta">
+                  <div class="pinyin" id="infoPinyin">tiān</div>
+                  <div class="strokes" id="infoStrokes">共 4 画 · 象形/指事字</div>
+                </div>
+              </div>
+              <button class="speak-btn" id="btnSpeak">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                听一听
+              </button>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+                一句话记住它
+              </div>
+              <div class="rhyme-box" id="infoRhyme"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                爸爸妈妈可以这样讲
+              </div>
+              <p class="story-text" id="infoStory"></p>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              演变小连环画（点击切换）
+            </div>
+            <div class="mini-strip" id="miniStrip"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="phrases-section" aria-label="词组与字组动画">
+        <div class="phrases-header">
+          <h2 id="phrasesTitle">
+            <svg class="ui-icon" style="width:24px;height:24px;color:var(--cinnabar);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            <span>“天”的词组与字组动画</span>
+          </h2>
+          <span class="phrases-tip">点一点卡片，看画面动起来并听发音</span>
+        </div>
+        <div class="phrases-grid" id="phrasesGrid"></div>
+      </section>
+    </section>
+
+    <section class="quiz-panel" id="quizPanel">
+      <div class="surface-card quiz-card">
+        <div class="progress-pill" style="display:inline-block; margin-bottom:12px;" id="quizScore">第 1 / 5 题 · 得分 0</div>
+        <div class="quiz-picture" id="quizPicture"></div>
+        <div class="quiz-question" id="quizQuestion">请找一找，哪个字最像图里的样子？</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" id="btnQuizNext" style="display:none;">
+            下一题
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="btn" id="btnQuizRestart" style="display:none;">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            再玩一轮
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-tip">提示：键盘左右方向键可以切换汉字，按空格键可以播放演变动画。</p>
+  </main>
+
+  <script>
+    const CHARS = [
+      {
+        char: "天",
+        pinyin: "tiān",
+        strokes: "共 4 画 · 指事字",
+        rhyme: "大字头上加一横，头顶蓝天高又高。",
+        story: "小朋友站直抬头往上看，头顶上方无边无际的就是蓝天！古人在“大”字（张开手脚的人）头顶画了一个方框或一横，表示“天”。",
+        captions: [
+          "蓝蓝的天空高高挂在头顶上方，飘着软软的云朵。",
+          "甲骨文画一个站立的人，头顶上加了一块代表天空的方框。",
+          "小篆把头顶的方框简化成平稳的一横。",
+          "今天的“天”字就是“大”字上面再加一横！"
+        ],
+        quizPrompt: "头顶上方高高的蓝天，是哪个字呢？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="蓝天图画">
+            <rect x="8" y="10" width="104" height="72" rx="18" fill="#BCE0FA"/>
+            <g class="anim-wave">
+              <path d="M22 40 Q32 28 46 34 Q56 24 68 34 Q78 30 82 40 Z" fill="#FFF"/>
+              <path d="M68 54 Q76 45 86 50 Q94 42 104 54 Z" fill="#FFF"/>
+            </g>
+            <g class="anim-float">
+              <circle cx="60" cy="70" r="8" fill="#F2B880" stroke="#5A3E28" stroke-width="2.5"/>
+              <line x1="42" y1="84" x2="78" y2="84" stroke="#C84B31" stroke-width="6" stroke-linecap="round"/>
+              <line x1="60" y1="78" x2="60" y2="96" stroke="#C84B31" stroke-width="7" stroke-linecap="round"/>
+              <line x1="60" y1="96" x2="46" y2="110" stroke="#2D4A5E" stroke-width="6" stroke-linecap="round"/>
+              <line x1="60" y1="96" x2="74" y2="110" stroke="#2D4A5E" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="天字甲骨文">
+            <rect class="ancient-stroke" x="48" y="18" width="24" height="20" rx="8"/>
+            <path class="ancient-stroke delay-1" d="M26 56 Q60 44 94 56"/>
+            <path class="ancient-stroke delay-2" d="M60 38 L60 72 M60 72 L36 102 M60 72 L84 102"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="天字小篆">
+            <line class="ancient-stroke" x1="34" y1="24" x2="86" y2="24"/>
+            <path class="ancient-stroke delay-1" d="M26 54 Q60 46 94 54"/>
+            <path class="ancient-stroke delay-2" d="M60 24 C60 58 48 84 28 100"/>
+            <path class="ancient-stroke delay-2" d="M60 56 C66 74 78 88 94 100"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "蓝天",
+            pinyin: "lán tiān",
+            formula: "常用词组",
+            desc: "亮晶晶的蓝天下，白鸽和云朵一起飞。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="蓝天动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#BFE2FC"/>
+                <g class="anim-wave">
+                  <path d="M18 44 Q28 30 44 36 Q56 24 70 36 Q82 32 86 44 Z" fill="#FFF"/>
+                  <path d="M74 68 Q84 56 96 62 Q106 52 120 68 Z" fill="#FFF"/>
+                </g>
+                <circle class="anim-twinkle" cx="106" cy="28" r="10" fill="#F9C23C"/>
+              </svg>`
+          },
+          {
+            word: "今天",
+            pinyin: "jīn tiān",
+            formula: "时间词组",
+            desc: "新的一天开始啦，翻开日历笑哈哈！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="今天动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FDF2DC"/>
+                <g class="anim-bounce">
+                  <rect x="38" y="22" width="64" height="68" rx="10" fill="#FFF" stroke="#C84B31" stroke-width="3"/>
+                  <rect x="38" y="22" width="64" height="20" rx="6" fill="#C84B31"/>
+                  <text x="70" y="74" text-anchor="middle" font-size="28" font-family="KaiTi, STKaiti, serif" fill="#2C2621" font-weight="bold">今</text>
+                </g>
+              </svg>`
+          },
+          {
+            word: "天天向上",
+            pinyin: "tiān tiān xiàng shàng",
+            formula: "成语祝福",
+            desc: "小火箭咻地向上飞，每天进步一点点！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="天天向上动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#233659"/>
+                <g class="anim-float">
+                  <path d="M70 16 C82 34 84 54 78 72 L62 72 C56 54 58 34 70 16 Z" fill="#FFF"/>
+                  <path d="M70 16 C76 26 78 32 76 36 L64 36 C62 32 64 26 70 16 Z" fill="#C84B31"/>
+                  <circle cx="70" cy="50" r="6" fill="#5FB3E4"/>
+                  <polygon points="62,72 52,82 62,82" fill="#C84B31"/>
+                  <polygon points="78,72 88,82 78,82" fill="#C84B31"/>
+                  <polygon points="64,74 76,74 70,92" fill="#F9B233"/>
+                </g>
+                <circle class="anim-twinkle" cx="30" cy="30" r="2.5" fill="#FFE66D"/>
+                <circle class="anim-twinkle" style="animation-delay:0.6s" cx="110" cy="40" r="3" fill="#FFE66D"/>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "土",
+        pinyin: "tǔ",
+        strokes: "共 3 画 · 象形字",
+        rhyme: "一横地上长幼苗，一竖一横是泥土。",
+        story: "地面上堆着一小堆松软的泥土，小草和花儿都喜欢在里面长大。古人画出一块立在地上的土堆，就成了“土”字！",
+        captions: [
+          "软软的黄泥土堆在地面上，上面长着嫩绿小苗。",
+          "甲骨文画成一块立在地面上的小土堆。",
+          "小篆把土堆变成上下两横中间一竖。",
+          "今天的“土”字上横短、下横长，像大地稳稳托住土堆。"
+        ],
+        quizPrompt: "地上堆着松软的泥土，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="泥土图画">
+            <rect x="10" y="84" width="100" height="16" rx="8" fill="#8E5F34"/>
+            <path d="M28 86 Q60 38 92 86 Z" fill="#B57E4C"/>
+            <g class="anim-sway">
+              <path d="M60 58 Q56 40 46 34" fill="none" stroke="#3D7A5A" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M60 58 Q66 40 76 34" fill="none" stroke="#3D7A5A" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse cx="45" cy="33" rx="7" ry="4" fill="#5AA172"/>
+              <ellipse cx="77" cy="33" rx="7" ry="4" fill="#5AA172"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="土字甲骨文">
+            <path class="ancient-stroke" d="M60 28 C44 46 44 74 60 88 C76 74 76 46 60 28 Z"/>
+            <line class="ancient-stroke delay-1" x1="22" y1="90" x2="98" y2="90"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="土字小篆">
+            <line class="ancient-stroke" x1="60" y1="24" x2="60" y2="92"/>
+            <path class="ancient-stroke delay-1" d="M36 52 Q60 60 84 52"/>
+            <line class="ancient-stroke delay-2" x1="22" y1="92" x2="98" y2="92"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "土地",
+            pinyin: "tǔ dì",
+            formula: "常用词组",
+            desc: "肥沃的土地长出绿油油的小麦苗！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="土地动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <rect x="8" y="72" width="124" height="32" rx="10" fill="#9E6C3E"/>
+                <g class="anim-grow">
+                  <path d="M40 72 V46 M40 56 Q30 48 26 52 M40 52 Q50 44 54 48" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M70 72 V40 M70 52 Q60 44 56 48 M70 48 Q80 40 84 44" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M100 72 V46 M100 56 Q90 48 86 52 M100 52 Q110 44 114 48" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "泥土",
+            pinyin: "ní tǔ",
+            formula: "常用词组",
+            desc: "小铲子挖一挖软软的香泥土。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="泥土动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FDF2DC"/>
+                <path d="M24 90 Q70 50 116 90 Z" fill="#8E5F34"/>
+                <g class="anim-float">
+                  <rect x="86" y="20" width="8" height="34" rx="4" fill="#C84B31" transform="rotate(30 90 36)"/>
+                  <path d="M62 46 L78 56 L66 72 L52 62 Z" fill="#8FA3B5"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "土豆",
+            pinyin: "tǔ dòu",
+            formula: "蔬菜词组",
+            desc: "泥土里藏着圆滚滚的黄土豆！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="土豆动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FAF0E4"/>
+                <g class="anim-bounce">
+                  <ellipse cx="70" cy="60" rx="34" ry="24" fill="#D49B4B" stroke="#9C6A24" stroke-width="3"/>
+                  <circle cx="56" cy="54" r="2.5" fill="#7D4E15"/>
+                  <circle cx="80" cy="66" r="2.5" fill="#7D4E15"/>
+                  <circle cx="72" cy="48" r="2" fill="#7D4E15"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "石",
+        pinyin: "shí",
+        strokes: "共 5 画 · 象形字",
+        rhyme: "山崖下面落石头，方方圆圆硬邦邦。",
+        story: "看那高高的山崖边，山脚下滚落着一块圆圆的大石头！古人上面画山崖、下面画石头块，就成了“石”字。",
+        captions: [
+          "高高的山崖下面，有一块圆滚滚的大石头。",
+          "甲骨文画出斜斜的山崖和下面一块石头。",
+          "小篆把下面的石头画成了小方块。",
+          "今天的“石”字上面一横一撇像山崖，下面是个“口”字石块。"
+        ],
+        quizPrompt: "山崖下面硬邦邦的大石头，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="石头图画">
+            <path d="M16 24 L98 24 L98 40 L38 40 L22 92 L16 92 Z" fill="#8B735B"/>
+            <g class="anim-bounce">
+              <path d="M46 66 Q66 50 92 64 Q102 84 82 94 Q52 98 44 82 Z" fill="#9AA5B1" stroke="#5E6A75" stroke-width="3.5"/>
+              <path d="M56 70 Q68 64 78 70" fill="none" stroke="#CBD5DF" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="石字甲骨文">
+            <path class="ancient-stroke" d="M24 28 L92 28 M36 28 C34 58 26 82 18 96"/>
+            <path class="ancient-stroke delay-1" d="M50 58 Q72 48 88 64 Q86 88 64 90 Q46 88 50 58 Z"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="石字小篆">
+            <path class="ancient-stroke" d="M26 28 L94 28 M38 28 C36 56 28 80 20 96"/>
+            <rect class="ancient-stroke delay-1" x="48" y="54" width="38" height="34" rx="10"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "石头",
+            pinyin: "shí tou",
+            formula: "常用词组",
+            desc: "圆溜溜的大石头和小石头排排坐。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="石头动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EEF2F5"/>
+                <g class="anim-bounce">
+                  <ellipse cx="56" cy="66" rx="28" ry="20" fill="#8D99A6" stroke="#5E6A75" stroke-width="3"/>
+                </g>
+                <g class="anim-bounce" style="animation-delay:0.4s">
+                  <ellipse cx="98" cy="74" rx="16" ry="12" fill="#AEB8C2" stroke="#5E6A75" stroke-width="2.5"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "宝石",
+            pinyin: "bǎo shí",
+            formula: "闪亮词组",
+            desc: "一闪一闪亮晶晶的彩色宝石！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="宝石动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#233659"/>
+                <g class="anim-float">
+                  <polygon points="48,34 92,34 108,52 70,90 32,52" fill="#4BA3E3" stroke="#9BD7FF" stroke-width="3"/>
+                  <polyline points="32,52 108,52" stroke="#9BD7FF" stroke-width="2.5"/>
+                  <polyline points="48,34 58,52 70,90 82,52 92,34" fill="none" stroke="#9BD7FF" stroke-width="2"/>
+                </g>
+                <circle class="anim-twinkle" cx="30" cy="28" r="3" fill="#FFE66D"/>
+                <circle class="anim-twinkle" style="animation-delay:0.5s" cx="110" cy="30" r="3" fill="#FFE66D"/>
+              </svg>`
+          },
+          {
+            word: "山石",
+            pinyin: "shān shí",
+            formula: "字组：山 + 石",
+            desc: "高山上站着一块大岩石。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="山石动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6F0"/>
+                <polygon points="14,96 58,34 102,96" fill="#468A5E"/>
+                <g class="anim-bounce">
+                  <ellipse cx="92" cy="80" rx="22" ry="14" fill="#8D99A6" stroke="#5E6A75" stroke-width="2.5"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "田",
+        pinyin: "tián",
+        strokes: "共 5 画 · 象形字",
+        rhyme: "田字好像豆腐块，十字田埂在中间。",
+        story: "坐小飞机往下看农田，一块块整齐的小田被田埂分成了四个小方块。古人画个方框加十字，就是“田”字！",
+        captions: [
+          "一块块绿油油的农田，中间有十字小路。",
+          "甲骨文把一块农田画成格子，中间是田埂。",
+          "小篆的“田”字圆润方正，十字分出四块田。",
+          "今天的“田”字就像一个大大的田字格！"
+        ],
+        quizPrompt: "方方正正、中间有十字小路的农田，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="农田图画">
+            <rect x="18" y="20" width="84" height="80" rx="14" fill="#D4AC6E" stroke="#8E5F34" stroke-width="4"/>
+            <rect x="26" y="28" width="28" height="26" rx="4" fill="#6AA87B"/>
+            <rect x="66" y="28" width="28" height="26" rx="4" fill="#82C28E"/>
+            <rect x="26" y="66" width="28" height="26" rx="4" fill="#82C28E"/>
+            <rect x="66" y="66" width="28" height="26" rx="4" fill="#6AA87B"/>
+            <g class="anim-sway">
+              <circle cx="40" cy="40" r="3.5" fill="#F9C23C"/>
+              <circle cx="80" cy="78" r="3.5" fill="#F9C23C"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="田字甲骨文">
+            <rect class="ancient-stroke" x="24" y="24" width="72" height="72" rx="10"/>
+            <line class="ancient-stroke delay-1" x1="60" y1="24" x2="60" y2="96"/>
+            <line class="ancient-stroke delay-2" x1="24" y1="60" x2="96" y2="60"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="田字小篆">
+            <rect class="ancient-stroke" x="26" y="26" width="68" height="68" rx="20"/>
+            <line class="ancient-stroke delay-1" x1="60" y1="26" x2="60" y2="94"/>
+            <line class="ancient-stroke delay-2" x1="26" y1="60" x2="94" y2="60"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "水田",
+            pinyin: "shuǐ tián",
+            formula: "字组：水 + 田",
+            desc: "蓄满清水的稻田，亮晶晶地倒映天空！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="水田动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#BCE0FA"/>
+                <rect x="20" y="24" width="100" height="66" rx="10" fill="#77B9E8" stroke="#8E5F34" stroke-width="5"/>
+                <line x1="70" y1="24" x2="70" y2="90" stroke="#8E5F34" stroke-width="5"/>
+                <line x1="20" y1="57" x2="120" y2="57" stroke="#8E5F34" stroke-width="5"/>
+                <g class="anim-wave">
+                  <line x1="34" y1="40" x2="54" y2="40" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="84" y1="74" x2="104" y2="74" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "田野",
+            pinyin: "tián yě",
+            formula: "常用词组",
+            desc: "宽广的田野里，蝴蝶飞来飞去！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="田野动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#E6F4E8"/>
+                <path d="M0 72 Q70 50 140 72 L140 110 L0 110 Z" fill="#6AA87B"/>
+                <g class="anim-float">
+                  <ellipse cx="64" cy="42" rx="9" ry="6" fill="#F9B233" transform="rotate(-20 64 42)"/>
+                  <ellipse cx="76" cy="42" rx="9" ry="6" fill="#F9B233" transform="rotate(20 76 42)"/>
+                  <line x1="70" y1="36" x2="70" y2="50" stroke="#4C3322" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "种田",
+            pinyin: "zhòng tián",
+            formula: "劳动词组",
+            desc: "农民伯伯在田里种下金色希望。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="种田动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FDF2DC"/>
+                <rect x="10" y="74" width="120" height="28" rx="8" fill="#8E5F34"/>
+                <g class="anim-grow">
+                  <line x1="36" y1="74" x2="36" y2="46" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="70" y1="74" x2="70" y2="42" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="104" y1="74" x2="104" y2="46" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="36" cy="44" r="5" fill="#7AC18B"/>
+                  <circle cx="70" cy="40" r="6" fill="#7AC18B"/>
+                  <circle cx="104" cy="44" r="5" fill="#7AC18B"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "禾",
+        pinyin: "hé",
+        strokes: "共 5 画 · 象形字",
+        rhyme: "一棵稻谷沉甸甸，弯腰鞠躬像个“禾”。",
+        story: "秋天的稻谷饱满极了，稻穗沉甸甸地低着头，就像一个有礼貌的宝宝！在“木”字头顶加上弯弯低垂的稻穗，就是“禾”字。",
+        captions: [
+          "金黄色的稻谷结出饱满谷穗，弯弯地垂下来。",
+          "甲骨文画出一棵庄稼，顶上垂着沉甸甸的谷穗。",
+          "小篆把低垂的稻穗和叶子画得更对称优雅。",
+          "今天的“禾”字就像“木”字头顶戴了一撇稻穗！"
+        ],
+        quizPrompt: "低着头弯下腰的金黄稻谷，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="禾苗图画">
+            <rect x="20" y="94" width="80" height="8" rx="4" fill="#9E6C3E"/>
+            <g class="anim-sway">
+              <path d="M60 94 L60 44 Q60 22 40 24" fill="none" stroke="#6AA87B" stroke-width="6" stroke-linecap="round"/>
+              <path d="M60 56 Q40 48 30 62" fill="none" stroke="#468A5E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M60 56 Q80 48 90 62" fill="none" stroke="#468A5E" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="38" cy="26" rx="8" ry="5" fill="#F2B830"/>
+              <ellipse cx="47" cy="22" rx="7" ry="4.5" fill="#F2B830"/>
+              <ellipse cx="32" cy="34" rx="7" ry="4.5" fill="#F2B830"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="禾字甲骨文">
+            <path class="ancient-stroke" d="M60 96 L60 36 Q58 20 40 26"/>
+            <path class="ancient-stroke delay-1" d="M36 46 Q50 56 60 56 Q70 56 84 46"/>
+            <path class="ancient-stroke delay-2" d="M38 94 Q50 76 60 76 Q70 76 82 94"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="禾字小篆">
+            <path class="ancient-stroke" d="M72 22 C54 24 44 28 32 32"/>
+            <line class="ancient-stroke delay-1" x1="60" y1="26" x2="60" y2="96"/>
+            <path class="ancient-stroke delay-1" d="M30 50 Q60 60 90 50"/>
+            <path class="ancient-stroke delay-2" d="M60 58 C46 74 36 86 28 96 M60 58 C74 74 84 86 92 96"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "禾苗",
+            pinyin: "hé miáo",
+            formula: "常用词组",
+            desc: "嫩绿的小禾苗迎着太阳摇摆长大！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="禾苗动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <rect x="14" y="84" width="112" height="14" rx="6" fill="#8E5F34"/>
+                <g class="anim-sway" style="transform-origin:70px 84px">
+                  <path d="M70 84 V42 Q70 24 52 26" fill="none" stroke="#468A5E" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M70 58 Q54 48 44 60" fill="none" stroke="#5AA172" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M70 58 Q86 48 96 60" fill="none" stroke="#5AA172" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "禾田",
+            pinyin: "hé tián",
+            formula: "字组：禾 + 田",
+            desc: "农田里长满了金黄饱满的稻穗。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="禾田动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FFF4D8"/>
+                <rect x="12" y="76" width="116" height="24" rx="8" fill="#B57E4C"/>
+                <g class="anim-sway" style="transform-origin:44px 76px">
+                  <path d="M44 76 V42 Q44 28 32 30" fill="none" stroke="#E09F3E" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <g class="anim-sway" style="transform-origin:70px 76px;animation-delay:0.3s">
+                  <path d="M70 76 V36 Q70 22 58 24" fill="none" stroke="#E09F3E" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <g class="anim-sway" style="transform-origin:96px 76px;animation-delay:0.6s">
+                  <path d="M96 76 V42 Q96 28 84 30" fill="none" stroke="#E09F3E" stroke-width="5" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "锄禾",
+            pinyin: "chú hé",
+            formula: "古诗里的词",
+            desc: "爱惜每一粒粮食，白米饭香喷喷！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="爱惜粮食动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FAF0E4"/>
+                <g class="anim-bounce">
+                  <path d="M36 58 A34 30 0 0 0 104 58 Z" fill="#C84B31"/>
+                  <ellipse cx="70" cy="58" rx="34" ry="8" fill="#FFF"/>
+                  <circle cx="56" cy="54" r="8" fill="#FFF"/>
+                  <circle cx="70" cy="50" r="9" fill="#FFF"/>
+                  <circle cx="84" cy="54" r="8" fill="#FFF"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "目",
+        pinyin: "mù",
+        strokes: "共 5 画 · 象形字",
+        rhyme: "眼睛竖起变长方，里面两横像眼珠。",
+        story: "照照镜子看我们的眼睛！古人把横着的大眼睛和黑眼珠画出来，后来为了写起来好看，把眼睛竖起来，就变成“目”字啦！",
+        captions: [
+          "亮晶晶的大眼睛一眨一眨，能看见五彩世界。",
+          "甲骨文画成一只横着的大眼睛，中间是圆眼珠。",
+          "小篆把眼睛竖起来，变成上下两层眼框。",
+          "今天的“目”字比“日”字多一横，像一只竖起来的眼睛。"
+        ],
+        quizPrompt: "亮晶晶、会眨眼的大眼睛，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="眼睛图画">
+            <g class="anim-blink">
+              <path d="M16 60 Q60 22 104 60 Q60 98 16 60 Z" fill="#FFF" stroke="#4C3322" stroke-width="5"/>
+              <circle cx="60" cy="60" r="18" fill="#3D5A80"/>
+              <circle cx="60" cy="60" r="9" fill="#1D2B3E"/>
+              <circle cx="66" cy="54" r="4" fill="#FFF"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="目字甲骨文">
+            <path class="ancient-stroke" d="M20 60 Q60 32 100 60 Q60 88 20 60 Z"/>
+            <circle class="ancient-fill-pop" cx="60" cy="60" r="10" fill="none" stroke="#4C3322" stroke-width="6"/>
+            <circle class="ancient-fill-pop" cx="60" cy="60" r="3.5" fill="#4C3322"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="目字小篆">
+            <rect class="ancient-stroke" x="34" y="20" width="52" height="80" rx="22"/>
+            <line class="ancient-stroke delay-1" x1="36" y1="48" x2="84" y2="48"/>
+            <line class="ancient-stroke delay-2" x1="36" y1="72" x2="84" y2="72"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "目光",
+            pinyin: "mù guāng",
+            formula: "常用词组",
+            desc: "亮闪闪的目光，好奇地看看世界！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="目光动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF4FB"/>
+                <g class="anim-blink" style="transform-origin:70px 55px">
+                  <path d="M26 55 Q70 24 114 55 Q70 86 26 55 Z" fill="#FFF" stroke="#4C3322" stroke-width="4"/>
+                  <circle cx="70" cy="55" r="15" fill="#3D5A80"/>
+                  <circle cx="75" cy="50" r="4" fill="#FFF"/>
+                </g>
+                <polygon class="anim-twinkle" points="116,24 119,30 125,30 120,34 122,40 116,36 110,40 112,34 107,30 113,30" fill="#F9B233"/>
+              </svg>`
+          },
+          {
+            word: "耳目",
+            pinyin: "ěr mù",
+            formula: "字组：耳 + 目",
+            desc: "耳朵听声音，眼睛看颜色！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="耳目动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FDF2DC"/>
+                <g class="anim-float">
+                  <path d="M36 36 C24 36 22 54 30 62 C36 68 32 82 44 80 C52 78 50 62 46 56" fill="none" stroke="#D98A2B" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <g class="anim-blink" style="transform-origin:92px 58px">
+                  <path d="M62 58 Q92 36 122 58 Q92 80 62 58 Z" fill="#FFF" stroke="#4C3322" stroke-width="3.5"/>
+                  <circle cx="92" cy="58" r="10" fill="#3D5A80"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "头目",
+            pinyin: "tóu mù",
+            formula: "趣味词组",
+            desc: "戴着小皇冠的小狮子队长！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="小队长动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FFF1E5"/>
+                <g class="anim-bounce">
+                  <polygon points="46,42 52,22 64,34 70,20 76,34 88,22 94,42" fill="#F9C23C" stroke="#D98A2B" stroke-width="2.5"/>
+                  <circle cx="70" cy="64" r="24" fill="#E09F3E"/>
+                  <circle cx="62" cy="60" r="3" fill="#2C2621"/>
+                  <circle cx="78" cy="60" r="3" fill="#2C2621"/>
+                  <path d="M64 70 Q70 76 76 70" fill="none" stroke="#2C2621" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "耳",
+        pinyin: "ěr",
+        strokes: "共 6 画 · 象形字",
+        rhyme: "弯弯耳朵听声音，横横竖竖像耳廓。",
+        story: "摸摸脑袋两边弯弯的小耳朵，它们帮我们听好听的歌和妈妈的声音！古人直接把外耳的轮廓画下来，就成了“耳”字。",
+        captions: [
+          "脑袋两边的弯弯小耳朵，听见好听的音乐！",
+          "甲骨文画成一只圆圆弯弯的外耳朵轮廓。",
+          "小篆把耳朵轮廓变得方正有条理。",
+          "今天的“耳”字一横顶头，两竖中间夹两短横。"
+        ],
+        quizPrompt: "专门用来听好听声音的小耳朵，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="耳朵图画">
+            <path d="M54 22 C30 22 26 48 34 64 C40 76 34 94 54 96 C70 98 76 80 68 72" fill="#F6C89F" stroke="#C78A5B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M56 36 C42 36 40 50 48 58 C54 64 52 76 58 78" fill="none" stroke="#C78A5B" stroke-width="4" stroke-linecap="round"/>
+            <g class="anim-wave">
+              <path d="M80 44 Q90 60 80 76" fill="none" stroke="#C84B31" stroke-width="4" stroke-linecap="round"/>
+              <path d="M92 34 Q106 60 92 86" fill="none" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="耳字甲骨文">
+            <path class="ancient-stroke" d="M62 24 C32 24 30 50 38 66 C44 78 36 94 58 96 C74 96 78 76 70 66"/>
+            <path class="ancient-stroke delay-1" d="M62 42 C48 42 46 54 54 62"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="耳字小篆">
+            <line class="ancient-stroke" x1="30" y1="26" x2="88" y2="26"/>
+            <line class="ancient-stroke delay-1" x1="42" y1="26" x2="42" y2="86"/>
+            <path class="ancient-stroke delay-1" d="M74 26 L74 96"/>
+            <path class="ancient-stroke delay-2" d="M28 88 L74 82 M42 48 L74 48 M42 66 L74 66"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "耳朵",
+            pinyin: "ěr duo",
+            formula: "常用词组",
+            desc: "小兔子竖起两只长长的可爱耳朵！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="兔耳朵动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FAE7E2"/>
+                <g class="anim-sway" style="transform-origin:56px 52px">
+                  <ellipse cx="54" cy="34" rx="9" ry="22" fill="#FFF" stroke="#D9A79C" stroke-width="2.5"/>
+                  <ellipse cx="54" cy="36" rx="4" ry="14" fill="#F4A8A8"/>
+                </g>
+                <g class="anim-sway" style="transform-origin:84px 52px;animation-delay:0.3s">
+                  <ellipse cx="86" cy="34" rx="9" ry="22" fill="#FFF" stroke="#D9A79C" stroke-width="2.5"/>
+                  <ellipse cx="86" cy="36" rx="4" ry="14" fill="#F4A8A8"/>
+                </g>
+                <circle cx="70" cy="70" r="22" fill="#FFF" stroke="#D9A79C" stroke-width="2.5"/>
+                <circle cx="62" cy="66" r="2.8" fill="#2C2621"/>
+                <circle cx="78" cy="66" r="2.8" fill="#2C2621"/>
+                <circle cx="70" cy="73" r="3" fill="#E67373"/>
+              </svg>`
+          },
+          {
+            word: "木耳",
+            pinyin: "mù ěr",
+            formula: "字组：木 + 耳",
+            desc: "长在木头上、像小耳朵一样的木耳！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="木耳动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <rect x="18" y="62" width="104" height="22" rx="10" fill="#7A4E2A"/>
+                <g class="anim-bounce">
+                  <path d="M44 62 C36 42 54 34 62 48 C66 36 82 42 74 62 Z" fill="#4C3D39"/>
+                  <path d="M84 62 C80 48 94 42 102 52 C106 46 114 52 108 62 Z" fill="#5D4B46"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "耳边风",
+            pinyin: "ěr biān fēng",
+            formula: "趣味成语",
+            desc: "呼呼的小风吹过耳朵边（要认真听话哦）。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="耳边风动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF4FB"/>
+                <path d="M48 32 C34 32 30 50 38 62 C44 70 40 84 52 84" fill="none" stroke="#D98A2B" stroke-width="6" stroke-linecap="round"/>
+                <g class="anim-wave">
+                  <path d="M62 42 H110 Q118 42 118 34 Q118 28 112 28" fill="none" stroke="#4BA3E3" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M66 58 H118 Q126 58 126 66 Q126 72 120 72" fill="none" stroke="#62B2E8" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "手",
+        pinyin: "shǒu",
+        strokes: "共 4 画 · 象形字",
+        rhyme: "张开五指摆一摆，弯钩手腕伸出来。",
+        story: "伸出你的小手掌数一数，一二三四五根手指！古人画一只张开五指的小手掌，后来简化成三横加一弯钩，就是“手”字。",
+        captions: [
+          "伸出小手挥一挥，五根手指伸得直直的。",
+          "甲骨文画出五根张开的手指和手腕。",
+          "小篆的五根手指变得更加对称流畅。",
+          "今天的“手”字撇、横、横、竖钩，像小手掌。"
+        ],
+        quizPrompt: "有五根手指、会拍拍鼓掌的小手，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="小手图画">
+            <g class="anim-sway" style="transform-origin:60px 100px">
+              <path d="M44 98 L44 74 C36 66 26 52 30 46 C34 40 42 52 46 58 L46 28 C46 22 54 22 54 28 L54 54 L58 22 C58 16 66 16 66 22 L66 54 L72 26 C72 20 80 20 80 26 L78 56 L84 36 C86 30 94 32 92 38 L84 74 L84 98 Z" fill="#F6C89F" stroke="#C78A5B" stroke-width="3.5" stroke-linejoin="round"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="手字甲骨文">
+            <path class="ancient-stroke" d="M60 98 L60 54"/>
+            <path class="ancient-stroke delay-1" d="M30 46 Q46 58 60 66 Q74 58 90 46"/>
+            <path class="ancient-stroke delay-2" d="M40 28 Q52 44 60 54 Q68 44 80 28"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="手字小篆">
+            <path class="ancient-stroke" d="M60 22 C60 62 60 88 46 98"/>
+            <path class="ancient-stroke delay-1" d="M30 40 Q60 32 90 40"/>
+            <path class="ancient-stroke delay-2" d="M28 60 Q60 54 92 60 M34 78 Q60 72 86 78"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "拍手",
+            pinyin: "pāi shǒu",
+            formula: "动作词组",
+            desc: "两只小手啪啪啪，拍起手来真快乐！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="拍手动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FFF3E0"/>
+                <g class="anim-sway" style="transform-origin:52px 86px">
+                  <rect x="42" y="34" width="20" height="44" rx="10" fill="#F6C89F" stroke="#C78A5B" stroke-width="3" transform="rotate(-14 52 56)"/>
+                </g>
+                <g class="anim-sway" style="transform-origin:88px 86px;animation-delay:0.3s">
+                  <rect x="78" y="34" width="20" height="44" rx="10" fill="#F6C89F" stroke="#C78A5B" stroke-width="3" transform="rotate(14 88 56)"/>
+                </g>
+                <polygon class="anim-twinkle" points="70,14 73,22 81,22 75,27 77,35 70,30 63,35 65,27 59,22 67,22" fill="#C84B31"/>
+              </svg>`
+          },
+          {
+            word: "大手",
+            pinyin: "dà shǒu",
+            formula: "字组：大 + 手",
+            desc: "爸爸的大手牵着宝宝的小手散步。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="大手牵小手动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <g class="anim-float">
+                  <rect x="34" y="28" width="28" height="52" rx="14" fill="#F2B880" stroke="#C78A5B" stroke-width="3"/>
+                  <rect x="76" y="46" width="20" height="36" rx="10" fill="#FFE0C2" stroke="#C78A5B" stroke-width="2.5"/>
+                  <path d="M58 58 Q70 50 80 60" fill="none" stroke="#C84B31" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "小水手",
+            pinyin: "xiǎo shuǐ shǒu",
+            formula: "字组：小 + 水 + 手",
+            desc: "戴着水手帽的小水手开着帆船出海啦！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="小水手动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#DCF0FC"/>
+                <g class="anim-wave">
+                  <polygon points="36,70 104,70 92,88 48,88" fill="#C84B31"/>
+                  <polygon points="70,22 70,66 44,66" fill="#FFF"/>
+                  <polygon points="72,30 72,66 94,66" fill="#F9C23C"/>
+                </g>
+                <path d="M12 90 Q32 82 52 90 T92 90 T130 90" fill="none" stroke="#2D87C8" stroke-width="4" stroke-linecap="round"/>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "足",
+        pinyin: "zú",
+        strokes: "共 7 画 · 象形字",
+        rhyme: "膝盖下面小脚丫，跑跑跳跳踢足球。",
+        story: "看我们跑跳时的小腿和脚丫！“足”字上面那个小方块像圆圆的膝盖，下面像大步向前的小脚板，合起来就是“足”。",
+        captions: [
+          "穿着小鞋的小脚丫抬起来，准备向前走或踢球！",
+          "甲骨文上面画膝盖，下面画一只踏步的小脚掌。",
+          "小篆把膝盖和脚掌连得更整洁。",
+          "今天的“足”字上“口”下“止”，站稳又迈步！"
+        ],
+        quizPrompt: "用来跑跑跳跳、踢球的小脚丫，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="小脚丫图画">
+            <g class="anim-float">
+              <path d="M46 22 L46 66 Q46 78 34 86 Q28 96 42 98 L88 94 Q98 92 94 82 Q88 74 72 72 L66 22 Z" fill="#F6C89F" stroke="#C78A5B" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="88" cy="84" r="4" fill="#FFE8D4"/>
+              <circle cx="78" cy="82" r="3" fill="#FFE8D4"/>
+              <circle cx="70" cy="82" r="3" fill="#FFE8D4"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="足字甲骨文">
+            <circle class="ancient-stroke" cx="60" cy="34" r="14"/>
+            <path class="ancient-stroke delay-1" d="M60 48 L60 92 M60 72 L86 72 M32 94 L92 94"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="足字小篆">
+            <rect class="ancient-stroke" x="42" y="20" width="36" height="28" rx="10"/>
+            <path class="ancient-stroke delay-1" d="M60 48 L60 94 M60 70 L84 70 M28 94 L94 94"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "足球",
+            pinyin: "zú qiú",
+            formula: "运动词组",
+            desc: "飞起一脚，黑白足球飞进门啦！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="足球动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <rect x="8" y="84" width="124" height="18" rx="6" fill="#5AA172"/>
+                <g class="anim-kick">
+                  <circle cx="62" cy="56" r="22" fill="#FFF" stroke="#2C2621" stroke-width="3"/>
+                  <polygon points="62,46 70,52 67,62 57,62 54,52" fill="#2C2621"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "手足",
+            pinyin: "shǒu zú",
+            formula: "字组：手 + 足",
+            desc: "手和脚互相配合，就像亲密的好兄弟。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="手足动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FDF2DC"/>
+                <g class="anim-sway" style="transform-origin:48px 80px">
+                  <rect x="36" y="34" width="24" height="44" rx="12" fill="#F6C89F" stroke="#C78A5B" stroke-width="3"/>
+                </g>
+                <g class="anim-bounce">
+                  <path d="M84 34 L84 68 L110 74 Q116 82 104 84 L74 82 L74 34 Z" fill="#C84B31"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "知足",
+            pinyin: "zhī zú",
+            formula: "品德词组",
+            desc: "开开心心抱住大礼物，知足常乐！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="知足动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FAE7E2"/>
+                <g class="anim-bounce">
+                  <rect x="44" y="42" width="52" height="44" rx="8" fill="#E6512B"/>
+                  <rect x="66" y="42" width="8" height="44" fill="#F9C23C"/>
+                  <rect x="44" y="58" width="52" height="8" fill="#F9C23C"/>
+                  <circle cx="64" cy="36" r="7" fill="none" stroke="#F9C23C" stroke-width="4"/>
+                  <circle cx="76" cy="36" r="7" fill="none" stroke="#F9C23C" stroke-width="4"/>
+                </g>
+              </svg>`
+          }
+        ]
+      },
+      {
+        char: "心",
+        pinyin: "xīn",
+        strokes: "共 4 画 · 象形字",
+        rhyme: "一颗爱心扑通跳，三点就像小水花。",
+        story: "把手放到左胸口感觉一下：扑通、扑通！古人画出了正在跳动的心脏样子，后来变成卧倒的弯钩和三个小点，就是“心”字！",
+        captions: [
+          "胸口里温暖红润的小心脏，扑通扑通地跳着。",
+          "甲骨文画出一个饱满立体的小心脏轮廓。",
+          "小篆把心脏线条拉长，显得柔和流畅。",
+          "今天的“心”字卧钩托起三颗小点，像装满爱的小船。"
+        ],
+        quizPrompt: "放在胸口扑通扑通跳的爱心，是哪个字？",
+        pictureSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="爱心图画">
+            <g class="anim-beat">
+              <path d="M60 94 C30 76 18 56 22 38 C26 24 44 22 60 38 C76 22 94 24 98 38 C102 56 90 76 60 94 Z" fill="#E6512B" stroke="#A93B24" stroke-width="4"/>
+              <path d="M36 42 Q40 34 48 36" fill="none" stroke="#FFC4B8" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>`,
+        oracleSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="心字甲骨文">
+            <path class="ancient-stroke" d="M60 22 C44 36 32 58 46 84 C54 96 66 96 74 84 C88 58 76 36 60 22 Z"/>
+            <path class="ancient-stroke delay-1" d="M46 54 Q60 64 74 54"/>
+          </svg>`,
+        sealSvg: `
+          <svg class="stage-svg" viewBox="0 0 120 120" aria-label="心字小篆">
+            <path class="ancient-stroke" d="M56 24 C42 46 38 74 54 92 C64 98 76 92 80 76 C84 58 74 42 56 24 Z"/>
+            <path class="ancient-stroke delay-1" d="M32 58 C28 70 26 78 24 84"/>
+            <path class="ancient-stroke delay-2" d="M88 56 C92 68 94 76 96 84"/>
+          </svg>`,
+        phrases: [
+          {
+            word: "开心",
+            pinyin: "kāi xīn",
+            formula: "心情词组",
+            desc: "笑眯眯的小太阳，今天真开心呀！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="开心动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FFF3D6"/>
+                <g class="anim-bounce">
+                  <circle cx="70" cy="56" r="32" fill="#F9C23C" stroke="#E07A22" stroke-width="3"/>
+                  <path d="M54 48 Q58 42 62 48" fill="none" stroke="#5A3310" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M78 48 Q82 42 86 48" fill="none" stroke="#5A3310" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M56 62 Q70 76 84 62" fill="none" stroke="#C84B31" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "小心",
+            pinyin: "xiǎo xīn",
+            formula: "字组：小 + 心",
+            desc: "过马路、端水杯时要慢慢的小心走。",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="小心动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#EAF6EE"/>
+                <g class="anim-float">
+                  <path d="M70 22 L104 82 L36 82 Z" fill="#F9C23C" stroke="#C7781C" stroke-width="4" stroke-linejoin="round"/>
+                  <line x1="70" y1="44" x2="70" y2="62" stroke="#2C2621" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="70" cy="72" r="3.5" fill="#2C2621"/>
+                </g>
+              </svg>`
+          },
+          {
+            word: "手心",
+            pinyin: "shǒu xīn",
+            formula: "字组：手 + 心",
+            desc: "捧在手心里的一颗红彤彤小爱心！",
+            svg: `
+              <svg viewBox="0 0 140 110" aria-label="手心动画">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#FAE7E2"/>
+                <path d="M36 78 Q70 96 104 78" fill="none" stroke="#C78A5B" stroke-width="9" stroke-linecap="round"/>
+                <g class="anim-beat" style="transform-origin:70px 48px">
+                  <path d="M70 64 C52 54 46 42 48 32 C50 24 62 24 70 34 C78 24 90 24 92 32 C94 42 88 54 70 64 Z" fill="#E6512B"/>
+                </g>
+              </svg>`
+          }
+        ]
+      }
+    ];
+
+    const ICON_SPEAK = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    const ICON_PLAY = `<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+    const ICON_PAUSE = `<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+    const ICON_CHECK = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    const STORAGE_KEY = "shanque_day2_learned_v1";
+    let currentIndex = 0;
+    let currentStep = 0;
+    let autoPlayTimer = null;
+    let learnedSet = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) learnedSet = new Set(saved);
+    } catch (_) {}
+
+    const charRibbon = document.getElementById("charRibbon");
+    const progressPill = document.getElementById("progressPill");
+    const stepTabs = document.getElementById("stepTabs");
+    const canvasBox = document.getElementById("canvasBox");
+    const stageRender = document.getElementById("stageRender");
+    const stageCaption = document.getElementById("stageCaption");
+    const miniStrip = document.getElementById("miniStrip");
+
+    const infoChar = document.getElementById("infoChar");
+    const infoPinyin = document.getElementById("infoPinyin");
+    const infoStrokes = document.getElementById("infoStrokes");
+    const infoRhyme = document.getElementById("infoRhyme");
+    const infoStory = document.getElementById("infoStory");
+
+    const phrasesTitle = document.getElementById("phrasesTitle");
+    const phrasesGrid = document.getElementById("phrasesGrid");
+
+    const btnPlayEvo = document.getElementById("btnPlayEvo");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnMarkLearned = document.getElementById("btnMarkLearned");
+    const btnSpeak = document.getElementById("btnSpeak");
+
+    if (!("speechSynthesis" in window)) {
+      btnSpeak.style.display = "none";
+    }
+
+    function saveLearned() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+      } catch (_) {}
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-CN";
+      utter.rate = 0.85;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function highlightTargetChar(word, target) {
+      return [...word]
+        .map((ch) => (ch === target ? `<span class="hl">${ch}</span>` : ch))
+        .join("");
+    }
+
+    function renderRibbon() {
+      charRibbon.innerHTML = "";
+      CHARS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "char-pill" +
+          (idx === currentIndex ? " active" : "") +
+          (learnedSet.has(item.char) ? " done" : "");
+        btn.innerHTML = `<span class="glyph">${item.char}</span><span class="py">${item.pinyin}</span>`;
+        btn.setAttribute("aria-label", `${item.char}，拼音 ${item.pinyin}`);
+        btn.addEventListener("click", () => selectChar(idx));
+        charRibbon.appendChild(btn);
+      });
+      progressPill.textContent = `已认识 ${learnedSet.size} / ${CHARS.length} 个字`;
+    }
+
+    function modernBoxMarkup(char) {
+      return `
+        <div class="tianzige" aria-label="田字格中的${char}字">
+          <svg class="tianzige-diag" viewBox="0 0 200 200" aria-hidden="true">
+            <line x1="0" y1="0" x2="200" y2="200" stroke="rgba(200,75,49,0.18)" stroke-dasharray="5,5"/>
+            <line x1="200" y1="0" x2="0" y2="200" stroke="rgba(200,75,49,0.18)" stroke-dasharray="5,5"/>
+          </svg>
+          <span class="modern-char">${char}</span>
+        </div>`;
+    }
+
+    function renderStage() {
+      const item = CHARS[currentIndex];
+      canvasBox.classList.toggle("ancient-mode", currentStep === 1 || currentStep === 2);
+
+      let content = "";
+      if (currentStep === 0) content = item.pictureSvg;
+      else if (currentStep === 1) content = item.oracleSvg;
+      else if (currentStep === 2) content = item.sealSvg;
+      else content = modernBoxMarkup(item.char);
+
+      stageRender.className = "stage-enter";
+      stageRender.innerHTML = content;
+      void stageRender.offsetWidth;
+
+      stageCaption.textContent = item.captions[currentStep];
+
+      [...stepTabs.querySelectorAll(".step-tab")].forEach((tab, idx) => {
+        tab.classList.toggle("active", idx === currentStep);
+      });
+      [...miniStrip.querySelectorAll(".mini-box")].forEach((box, idx) => {
+        box.classList.toggle("active", idx === currentStep);
+      });
+    }
+
+    function renderPhrases() {
+      const item = CHARS[currentIndex];
+      phrasesTitle.querySelector("span").textContent = `“${item.char}”的词组与字组动画`;
+      phrasesGrid.innerHTML = "";
+
+      item.phrases.forEach((p) => {
+        const card = document.createElement("button");
+        card.className = "phrase-item";
+        card.type = "button";
+        card.innerHTML = `
+          <div class="phrase-anim-stage">${p.svg}</div>
+          <div class="phrase-py">${p.pinyin}</div>
+          <div class="phrase-word">${highlightTargetChar(p.word, item.char)}</div>
+          <span class="phrase-formula">${p.formula}</span>
+          <p class="phrase-desc">${p.desc}</p>
+          <span class="phrase-play-tag">${ICON_SPEAK}<span>点我读一读</span></span>
+        `;
+        card.addEventListener("click", () => {
+          card.classList.remove("speaking");
+          void card.offsetWidth;
+          card.classList.add("speaking");
+          speakText(`${p.word}。${p.desc}`);
+          setTimeout(() => card.classList.remove("speaking"), 650);
+        });
+        phrasesGrid.appendChild(card);
+      });
+    }
+
+    function renderInfo() {
+      const item = CHARS[currentIndex];
+      infoChar.textContent = item.char;
+      infoPinyin.textContent = item.pinyin;
+      infoStrokes.textContent = item.strokes;
+      infoRhyme.textContent = item.rhyme;
+      infoStory.textContent = item.story;
+
+      miniStrip.innerHTML = `
+        <button type="button" class="mini-box" data-mini="0">${item.pictureSvg.replace('class="stage-svg"', '')}<span>图画</span></button>
+        <button type="button" class="mini-box" data-mini="1">${item.oracleSvg.replace('class="stage-svg"', '')}<span>甲骨文</span></button>
+        <button type="button" class="mini-box" data-mini="2">${item.sealSvg.replace('class="stage-svg"', '')}<span>小篆</span></button>
+        <button type="button" class="mini-box" data-mini="3"><div class="mini-char">${item.char}</div><span>楷书</span></button>
+      `;
+      miniStrip.querySelectorAll(".mini-box").forEach((box) => {
+        box.addEventListener("click", () => {
+          stopAutoPlay();
+          currentStep = Number(box.dataset.mini);
+          renderStage();
+        });
+      });
+
+      const isLearned = learnedSet.has(item.char);
+      btnMarkLearned.classList.toggle("learned", isLearned);
+      btnMarkLearned.innerHTML = `${ICON_CHECK}<span>${isLearned ? "已认识啦（点此取消）" : "我认识这个字啦"}</span>`;
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === CHARS.length - 1;
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      btnPlayEvo.innerHTML = `${ICON_PLAY}<span>看它怎么变</span>`;
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      currentStep = 0;
+      renderStage();
+      btnPlayEvo.innerHTML = `${ICON_PAUSE}<span>正在演变中…</span>`;
+      autoPlayTimer = setInterval(() => {
+        if (currentStep < 3) {
+          currentStep += 1;
+          renderStage();
+        } else {
+          stopAutoPlay();
+        }
+      }, 1500);
+    }
+
+    function selectChar(idx) {
+      stopAutoPlay();
+      currentIndex = idx;
+      currentStep = 0;
+      renderRibbon();
+      renderInfo();
+      renderStage();
+      renderPhrases();
+    }
+
+    stepTabs.querySelectorAll(".step-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        stopAutoPlay();
+        currentStep = Number(tab.dataset.step);
+        renderStage();
+      });
+    });
+
+    btnPlayEvo.addEventListener("click", () => {
+      if (autoPlayTimer) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) selectChar(currentIndex - 1);
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < CHARS.length - 1) selectChar(currentIndex + 1);
+    });
+
+    btnMarkLearned.addEventListener("click", () => {
+      const ch = CHARS[currentIndex].char;
+      if (learnedSet.has(ch)) learnedSet.delete(ch);
+      else learnedSet.add(ch);
+      saveLearned();
+      renderRibbon();
+      renderInfo();
+    });
+
+    btnSpeak.addEventListener("click", () => {
+      const item = CHARS[currentIndex];
+      speakText(`${item.char}。${item.rhyme}`);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quizPanel").classList.contains("active")) return;
+      if (e.key === "ArrowLeft" && currentIndex > 0) selectChar(currentIndex - 1);
+      else if (e.key === "ArrowRight" && currentIndex < CHARS.length - 1) selectChar(currentIndex + 1);
+      else if (e.key === " ") {
+        e.preventDefault();
+        startAutoPlay();
+      }
+    });
+
+    /* Quiz Mode */
+    const learnPanel = document.getElementById("learnPanel");
+    const quizPanel = document.getElementById("quizPanel");
+    const btnModeLearn = document.getElementById("btnModeLearn");
+    const btnModeQuiz = document.getElementById("btnModeQuiz");
+    const quizScoreEl = document.getElementById("quizScore");
+    const quizPicture = document.getElementById("quizPicture");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const btnQuizNext = document.getElementById("btnQuizNext");
+    const btnQuizRestart = document.getElementById("btnQuizRestart");
+
+    let quizPool = [];
+    let quizRound = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      quizPool = shuffle(CHARS).slice(0, 5);
+      quizRound = 0;
+      quizScore = 0;
+      renderQuizRound();
+    }
+
+    function renderQuizRound() {
+      quizAnswered = false;
+      btnQuizNext.style.display = "none";
+      btnQuizRestart.style.display = "none";
+      quizFeedback.textContent = "";
+
+      const target = quizPool[quizRound];
+      quizScoreEl.textContent = `第 ${quizRound + 1} / ${quizPool.length} 题 · 得分 ${quizScore}`;
+      quizPicture.innerHTML = target.pictureSvg.replace('class="stage-svg"', 'style="width:170px;height:170px;"');
+      quizQuestion.textContent = target.quizPrompt;
+
+      const distractors = shuffle(CHARS.filter((c) => c.char !== target.char)).slice(0, 2);
+      const options = shuffle([target, ...distractors]);
+
+      quizOptions.innerHTML = "";
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = opt.char;
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          if (opt.char === target.char) {
+            quizAnswered = true;
+            quizScore += 1;
+            btn.classList.add("correct");
+            quizFeedback.style.color = "var(--bamboo)";
+            quizFeedback.textContent = `答对啦！这就是“${target.char}”（${target.pinyin}）！`;
+            speakText(`答对啦，${target.char}`);
+            learnedSet.add(target.char);
+            saveLearned();
+            renderRibbon();
+
+            if (quizRound < quizPool.length - 1) {
+              btnQuizNext.style.display = "inline-flex";
+            } else {
+              quizScoreEl.textContent = `完成啦！一共答对 ${quizScore} / ${quizPool.length} 题`;
+              btnQuizRestart.style.display = "inline-flex";
+            }
+          } else {
+            btn.classList.add("wrong");
+            quizFeedback.style.color = "var(--cinnabar)";
+            quizFeedback.textContent = "再仔细看看图画里的形状，换一个试试看~";
+            setTimeout(() => btn.classList.remove("wrong"), 400);
+          }
+        });
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    btnQuizNext.addEventListener("click", () => {
+      quizRound += 1;
+      renderQuizRound();
+    });
+
+    btnQuizRestart.addEventListener("click", startQuiz);
+
+    btnModeLearn.addEventListener("click", () => {
+      btnModeLearn.classList.add("active");
+      btnModeLearn.setAttribute("aria-selected", "true");
+      btnModeQuiz.classList.remove("active");
+      btnModeQuiz.setAttribute("aria-selected", "false");
+      learnPanel.classList.remove("hidden");
+      quizPanel.classList.remove("active");
+    });
+
+    btnModeQuiz.addEventListener("click", () => {
+      stopAutoPlay();
+      btnModeQuiz.classList.add("active");
+      btnModeQuiz.setAttribute("aria-selected", "true");
+      btnModeLearn.classList.remove("active");
+      btnModeLearn.setAttribute("aria-selected", "false");
+      learnPanel.classList.add("hidden");
+      quizPanel.classList.add("active");
+      startQuiz();
+    });
+
+    renderRibbon();
+    renderInfo();
+    renderStage();
+    renderPhrases();
+  </script>
+</body>
+</html>

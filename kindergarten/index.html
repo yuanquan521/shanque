@@ -682,7 +682,7 @@
       { day: 30, file: "day30-hanzi.html", theme: "走出家门看世界", chars: ["路","桥","街","村","城","园","校","国","旗","梦"] }
     ];
 
-    const CACHE_NAME = "shanque-kindergarten-v2";
+    const CACHE_NAME = "shanque-kindergarten-v3";
     let currentFilter = "all";
     let searchQuery = "";
     let cachedFiles = new Set();
@@ -863,7 +863,7 @@
         try {
           const existing = await cache.match(`./${d.file}`);
           if (!existing) {
-            const res = await fetch(`./${d.file}`, { cache: "no-cache" });
+            const res = await fetch(`./${d.file}`, { cache: "no-store" });
             if (res.ok) {
               await cache.put(`./${d.file}`, res);
             } else {
@@ -943,17 +943,82 @@
       installTip.classList.add("hidden");
     });
 
+    function getCacheVersionTag(res) {
+      if (!res) return "";
+      const etag = res.headers.get("etag") || "";
+      const lm = res.headers.get("last-modified") || "";
+      const cl = res.headers.get("content-length") || "";
+      if (etag) return `e:${etag}`;
+      if (lm || cl) return `m:${lm}|${cl}`;
+      return "";
+    }
+
+    async function checkCachedDaysForUpdates() {
+      if (!("caches" in window) || location.protocol === "file:" || !navigator.onLine) return;
+      const now = Date.now();
+      const lastCheck = Number(sessionStorage.getItem("shanque_last_sync_at") || "0");
+      if (now - lastCheck < 180000) return;
+      sessionStorage.setItem("shanque_last_sync_at", String(now));
+
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const targets = [];
+        for (const d of DAYS) {
+          const hit = await cache.match(`./${d.file}`);
+          if (hit) targets.push({ d, hit });
+        }
+        if (targets.length === 0) return;
+
+        let updatedCount = 0;
+        for (let i = 0; i < targets.length; i += 5) {
+          const slice = targets.slice(i, i + 5);
+          await Promise.all(
+            slice.map(async ({ d, hit }) => {
+              try {
+                const headRes = await fetch(`./${d.file}`, { method: "HEAD", cache: "no-store" });
+                if (!headRes.ok) return;
+                const oldTag = getCacheVersionTag(hit);
+                const newTag = getCacheVersionTag(headRes);
+                if (oldTag && newTag && oldTag === newTag) return;
+
+                const freshRes = await fetch(`./${d.file}`, { cache: "no-store" });
+                if (freshRes && freshRes.ok) {
+                  await cache.put(`./${d.file}`, freshRes);
+                  updatedCount += 1;
+                }
+              } catch (_) {}
+            })
+          );
+        }
+
+        if (updatedCount > 0) {
+          await refreshCacheStatus();
+          cacheStatusNote.textContent = `检测到新版本，已后台静默更新 ${updatedCount} 天课程。`;
+        }
+      } catch (_) {}
+    }
+
+    let swRegRef = null;
+
     window.addEventListener("pageshow", () => {
       render();
       refreshCacheStatus();
+      if (swRegRef) swRegRef.update().catch(() => {});
+      checkCachedDaysForUpdates();
     });
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          swRegRef = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
     }
 
     render();
-    refreshCacheStatus();
+    refreshCacheStatus().then(() => checkCachedDaysForUpdates());
   </script>
 </body>
 </html>

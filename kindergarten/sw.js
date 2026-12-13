@@ -1,4 +1,4 @@
-const CACHE_NAME = "shanque-kindergarten-v2";
+const CACHE_NAME = "shanque-kindergarten-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,17 +9,57 @@ const CORE_ASSETS = [
   "./icons/apple-touch-icon.png"
 ];
 
+function getVersionTag(res) {
+  if (!res) return "";
+  const etag = res.headers.get("etag") || "";
+  const lm = res.headers.get("last-modified") || "";
+  const cl = res.headers.get("content-length") || "";
+  if (etag) return `e:${etag}`;
+  if (lm || cl) return `m:${lm}|${cl}`;
+  return "";
+}
+
+async function revalidateIfChanged(req, cached) {
+  try {
+    const headRes = await fetch(req.url, { method: "HEAD", cache: "no-store" });
+    if (!headRes || !headRes.ok) return;
+    const oldTag = getVersionTag(cached);
+    const newTag = getVersionTag(headRes);
+    if (oldTag && newTag && oldTag === newTag) return;
+
+    const freshRes = await fetch(req.url, { cache: "no-store" });
+    if (freshRes && freshRes.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(req, freshRes);
+    }
+  } catch (_) {}
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          CORE_ASSETS.map((asset) =>
+            fetch(asset, { cache: "no-store" }).then((res) => {
+              if (res && res.ok) return cache.put(asset, res);
+            })
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+      .then(() => self.clients.claim())
   );
 });
 
@@ -36,7 +76,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isShell) {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: "no-store" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -51,8 +91,11 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
+      if (cached) {
+        event.waitUntil(revalidateIfChanged(req, cached));
+        return cached;
+      }
+      return fetch(req.url, { cache: "no-store" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

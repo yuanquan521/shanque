@@ -2,8 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>国学启蒙 · Day 2 · 天地万物与身体</title>
+  <meta name="theme-color" content="#1b5fd9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="国学启蒙" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <style>
     :root {
       --bg: #f5f8fc;
@@ -1217,12 +1224,78 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* PWA standalone navigation & iOS safe-area support */
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .masthead {
+      padding-top: env(safe-area-inset-top);
+    }
+    .brand-group {
+      align-items: center;
+    }
+    .pwa-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .pwa-home-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .pwa-day-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pwa-day-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .pwa-day-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pwa-day-link.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="brand-group">
+        <a class="pwa-home-link" href="./index.html" aria-label="返回全部课程目录"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>目录</a>
         <h1 class="brand-title">国学启蒙 · Day 2</h1>
         <p class="brand-sub">天地田野与身体</p>
       </div>
@@ -1347,6 +1420,7 @@
       </div>
     </section>
 
+    <nav class="pwa-day-footer" aria-label="课程天次切换"><a class="pwa-day-link" href="./day1-hanzi.html">← 上一天 Day 1</a><a class="pwa-day-link" href="./index.html">全部 30 天目录</a><a class="pwa-day-link" href="./day3-hanzi.html">下一天 Day 3 →</a></nav>
     <p class="footer-note">提示：按键盘左右方向键切换汉字，按空格键自动播放四步演变。</p>
   </main>
 
@@ -2613,6 +2687,10 @@
     renderInfo();
     renderStage();
     renderPhrases();
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>

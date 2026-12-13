@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>国学启蒙 · 幼儿园 30 天识字乐园</title>
+  <meta name="description" content="面向幼儿园小朋友的 30 天 300 汉字识字启蒙应用，包含字形演变动画、词组配图动画、找字游戏与温柔女老师离线语音。" />
+  <meta name="theme-color" content="#1b5fd9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="国学启蒙" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --surface-tint: #eaf1fa;
+      --ink: #132238;
+      --ink-muted: #4a5f7d;
+      --accent: #1b5fd9;
+      --accent-dark: #1348ab;
+      --accent-soft: #e5eefc;
+      --emerald: #137a56;
+      --emerald-soft: #e3f5ed;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --divider: #dce5f0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-kai: "STKaiti", "KaiTi", "Kaiti SC", "DFKai-SB", "Noto Serif SC", serif;
+      --text-heading: 26px;
+      --text-body: 19px;
+      --text-sm: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    a,
+    input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .ui-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Borderless single-line masthead bleeding from y = 0 */
+    .masthead {
+      width: 100%;
+      border-bottom: 1px solid var(--divider);
+      background: var(--bg);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .masthead-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .progress-readout {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--surface-tint);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      min-height: 42px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(19, 34, 56, 0.08);
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 22px 52px;
+    }
+
+    /* Compact Workbench Strip: Continue Learning + Offline PWA Controls */
+    .control-strip {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .panel-note {
+      margin: 4px 0 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .meter-fill.accent {
+      background: var(--accent);
+    }
+
+    .btn-cta {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 180ms ease, transform 180ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover:not(:disabled) {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .text-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 6px 4px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+
+    .text-link-btn:hover {
+      color: var(--ink);
+    }
+
+    .install-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .install-tip.hidden {
+      display: none;
+    }
+
+    /* Search Bar */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-wrap .ui-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px 10px 42px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .count-hint {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* 30-Day Curriculum Grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .day-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .day-card.done {
+      border-color: #b7e4d2;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-num {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .day-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cache-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--divider);
+      flex-shrink: 0;
+    }
+
+    .cache-dot.cached {
+      background: var(--accent);
+    }
+
+    .day-score {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .day-score.done {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .day-theme {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .char-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .char-pill {
+      font-family: var(--font-kai);
+      font-size: 26px;
+      line-height: 1.35;
+      text-align: center;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2px 0;
+      border: 1px solid transparent;
+    }
+
+    .char-pill.learned {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .char-pill.match {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      margin: 30px 0 0;
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* iPad Portrait & Medium Tablet */
+    @media (max-width: 1024px) {
+      .control-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .days-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    /* Phone */
+    @media (max-width: 660px) {
+      .masthead-inner {
+        padding: 14px 16px;
+      }
+      .brand-title {
+        font-size: 24px;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .segmented {
+        width: 100%;
+      }
+      .page {
+        padding: 14px 14px 36px;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .days-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <img class="brand-badge" src="./icons/icon-192.png" alt="国学启蒙图标" />
+        <div class="brand-text">
+          <h1 class="brand-title">国学启蒙 · 识字乐园</h1>
+          <p class="brand-sub">30 天 · 300 个幼儿园常用汉字</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <p class="progress-readout" id="totalProgress">已认识 0 / 300 个字</p>
+        <div class="segmented" role="tablist" aria-label="课程筛选">
+          <button class="seg-btn active" data-filter="all" role="tab" aria-selected="true">全部 30 天</button>
+          <button class="seg-btn" data-filter="todo" role="tab" aria-selected="false">待学习</button>
+          <button class="seg-btn" data-filter="done" role="tab" aria-selected="false">已完成</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="control-strip" aria-label="学习进度与离线应用控制">
+      <div class="panel">
+        <div class="panel-row">
+          <div>
+            <h2 class="panel-title" id="nextDayTitle">从 Day 1 开始认字</h2>
+            <p class="panel-note" id="nextDayDesc">每天 10 个字：看图画演变成汉字、听温柔女老师讲故事。</p>
+          </div>
+          <a class="btn-cta" id="btnContinue" href="./day1-hanzi.html">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="btnContinueText">开始 Day 1</span>
+          </a>
+        </div>
+        <div>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="learnMeter"></div>
+          </div>
+          <p class="panel-note" id="learnMeterLabel" style="margin-top:8px;">总进度 0% · 完成 0 / 30 天</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-row">
+          <div>
+            <h2 class="panel-title" style="font-size:22px;">离线课堂包（PWA）</h2>
+            <p class="panel-note" id="cacheSummary">正在检测本地离线缓存...</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" id="btnCacheAll">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>一键离线缓存全部</span>
+            </button>
+            <button type="button" class="text-link-btn" id="btnClearCache" style="display:none;">清理缓存</button>
+          </div>
+        </div>
+        <div>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill accent" id="cacheMeter"></div>
+          </div>
+          <p class="panel-note" id="cacheStatusNote" style="margin-top:8px;">打开过的课程会自动缓存，含全部语音，断网也能听读。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="install-tip" id="installTip">
+      <span id="installText">在 iPad Safari 点右上角「分享」→「添加到主屏幕」，即可作为全屏离线 App 使用。</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn-cta" id="btnInstallPwa" style="display:none;min-height:38px;padding:7px 14px;">安装到桌面</button>
+        <button type="button" class="text-link-btn" id="btnDismissInstall">知道了</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索汉字或主题（如：猫、春天、数字、颜色）" aria-label="搜索汉字或主题" />
+      </div>
+      <p class="count-hint" id="gridCountHint">显示 30 天课程（蓝点表示已离线缓存）</p>
+    </div>
+
+    <section class="days-grid" id="daysGrid" aria-label="30 天识字课程列表"></section>
+
+    <p class="footer-note">学习记录自动保存在本机浏览器中；每天 10 个字配专属图画、甲骨文、小篆与词组动画。</p>
+  </main>
+
+  <script>
+    const DAYS = [
+      { day: 1, file: "day1-hanzi.html", theme: "常用象形十个字", chars: ["日","月","山","水","火","木","人","口","大","小"] },
+      { day: 2, file: "day2-hanzi.html", theme: "天地田野与身体", chars: ["天","土","石","田","禾","目","耳","手","足","心"] },
+      { day: 3, file: "day3-hanzi.html", theme: "风云花鸟与小动物", chars: ["雨","云","风","花","鸟","鱼","马","羊","牛","虫"] },
+      { day: 4, file: "day4-hanzi.html", theme: "方向、出行与春天", chars: ["上","下","门","舟","车","刀","竹","草","春","家"] },
+      { day: 5, file: "day5-hanzi.html", theme: "有趣的数字一到十", chars: ["一","二","三","四","五","六","七","八","九","十"] },
+      { day: 6, file: "day6-hanzi.html", theme: "左右前后与多少", chars: ["中","左","右","前","后","里","外","多","少","半"] },
+      { day: 7, file: "day7-hanzi.html", theme: "东西南北与四季", chars: ["东","南","西","北","夏","秋","冬","早","晚","午"] },
+      { day: 8, file: "day8-hanzi.html", theme: "爸爸妈妈和一家人", chars: ["父","母","爸","妈","爷","奶","哥","姐","弟","妹"] },
+      { day: 9, file: "day9-hanzi.html", theme: "我你他和好朋友", chars: ["子","女","儿","宝","我","你","他","她","师","友"] },
+      { day: 10, file: "day10-hanzi.html", theme: "认一认身体部位", chars: ["头","发","眉","眼","鼻","牙","舌","身","肚","脚"] },
+      { day: 11, file: "day11-hanzi.html", theme: "五彩缤纷的颜色", chars: ["红","黄","蓝","绿","白","黑","青","紫","彩","金"] },
+      { day: 12, file: "day12-hanzi.html", theme: "日常开心动作", chars: ["看","听","说","笑","哭","走","跑","跳","坐","立"] },
+      { day: 13, file: "day13-hanzi.html", theme: "小手灵巧做一做", chars: ["开","关","拿","放","拍","抱","推","拉","写","画"] },
+      { day: 14, file: "day14-hanzi.html", theme: "香甜水果园", chars: ["果","瓜","桃","李","梨","杏","枣","梅","莲","香"] },
+      { day: 15, file: "day15-hanzi.html", theme: "餐桌上的美味食物", chars: ["米","面","饭","菜","汤","肉","蛋","豆","糖","茶"] },
+      { day: 16, file: "day16-hanzi.html", theme: "江河湖海与森林", chars: ["江","河","湖","海","溪","泉","林","森","沙","谷"] },
+      { day: 17, file: "day17-hanzi.html", theme: "星光与四季天气", chars: ["星","光","电","雷","雪","霜","雾","露","晴","阴"] },
+      { day: 18, file: "day18-hanzi.html", theme: "动物园里的小朋友", chars: ["猫","狗","兔","猴","熊","象","虎","鹿","龟","蛙"] },
+      { day: 19, file: "day19-hanzi.html", theme: "小鸟昆虫与贝壳", chars: ["鸡","鸭","鹅","燕","鸽","鹰","蜂","蝶","蚁","贝"] },
+      { day: 20, file: "day20-hanzi.html", theme: "植物成长的秘密", chars: ["树","枝","叶","根","芽","苗","荷","菊","兰","松"] },
+      { day: 21, file: "day21-hanzi.html", theme: "家里常见的小物件", chars: ["房","屋","窗","床","桌","椅","灯","镜","伞","钟"] },
+      { day: 22, file: "day22-hanzi.html", theme: "穿衣戴帽与织物", chars: ["衣","裤","裙","鞋","帽","袜","巾","丝","布","棉"] },
+      { day: 23, file: "day23-hanzi.html", theme: "文具乐器与玩具", chars: ["书","本","笔","纸","尺","琴","棋","球","鼓","船"] },
+      { day: 24, file: "day24-hanzi.html", theme: "每天生活好习惯", chars: ["吃","喝","睡","醒","洗","刷","穿","戴","读","唱"] },
+      { day: 25, file: "day25-hanzi.html", theme: "长短高矮比一比", chars: ["长","短","高","矮","胖","瘦","快","慢","新","旧"] },
+      { day: 26, file: "day26-hanzi.html", theme: "冷热干湿与轻重", chars: ["冷","热","温","凉","干","湿","轻","重","软","硬"] },
+      { day: 27, file: "day27-hanzi.html", theme: "形状明暗大发现", chars: ["圆","方","尖","平","直","弯","空","满","明","暗"] },
+      { day: 28, file: "day28-hanzi.html", theme: "快乐好心情与礼貌", chars: ["乐","欢","爱","好","乖","礼","谢","帮","问","安"] },
+      { day: 29, file: "day29-hanzi.html", theme: "酸甜苦辣与节日", chars: ["酸","甜","苦","辣","咸","年","节","福","寿","喜"] },
+      { day: 30, file: "day30-hanzi.html", theme: "走出家门看世界", chars: ["路","桥","街","村","城","园","校","国","旗","梦"] }
+    ];
+
+    const CACHE_NAME = "shanque-kindergarten-v1";
+    let currentFilter = "all";
+    let searchQuery = "";
+    let cachedFiles = new Set();
+    let deferredPrompt = null;
+
+    const totalProgressEl = document.getElementById("totalProgress");
+    const nextDayTitleEl = document.getElementById("nextDayTitle");
+    const nextDayDescEl = document.getElementById("nextDayDesc");
+    const btnContinue = document.getElementById("btnContinue");
+    const btnContinueText = document.getElementById("btnContinueText");
+    const learnMeter = document.getElementById("learnMeter");
+    const learnMeterLabel = document.getElementById("learnMeterLabel");
+    const cacheSummary = document.getElementById("cacheSummary");
+    const cacheMeter = document.getElementById("cacheMeter");
+    const cacheStatusNote = document.getElementById("cacheStatusNote");
+    const btnCacheAll = document.getElementById("btnCacheAll");
+    const btnClearCache = document.getElementById("btnClearCache");
+    const daysGrid = document.getElementById("daysGrid");
+    const gridCountHint = document.getElementById("gridCountHint");
+    const searchInput = document.getElementById("searchInput");
+    const installTip = document.getElementById("installTip");
+    const installText = document.getElementById("installText");
+    const btnInstallPwa = document.getElementById("btnInstallPwa");
+    const btnDismissInstall = document.getElementById("btnDismissInstall");
+
+    function getLearnedForDay(dayNum) {
+      try {
+        const raw = localStorage.getItem(`shanque_day${dayNum}_learned_v1`);
+        const arr = JSON.parse(raw || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function computeProgress() {
+      let totalLearned = 0;
+      let completedDays = 0;
+      let nextDay = DAYS[0];
+      let foundTodo = false;
+
+      const enriched = DAYS.map((d) => {
+        const learnedSet = getLearnedForDay(d.day);
+        const count = d.chars.filter((c) => learnedSet.has(c)).length;
+        totalLearned += count;
+        if (count >= d.chars.length) {
+          completedDays += 1;
+        } else if (!foundTodo) {
+          nextDay = d;
+          foundTodo = true;
+        }
+        return { ...d, learnedSet, count, isDone: count >= d.chars.length };
+      });
+
+      return { totalLearned, completedDays, nextDay, foundTodo, enriched };
+    }
+
+    function render() {
+      const { totalLearned, completedDays, nextDay, foundTodo, enriched } = computeProgress();
+      const pct = Math.round((totalLearned / 300) * 100);
+
+      totalProgressEl.textContent = `已认识 ${totalLearned} / 300 个字`;
+      learnMeter.style.width = `${pct}%`;
+      learnMeterLabel.textContent = `总进度 ${pct}% · 已学完 ${completedDays} / 30 天`;
+
+      if (!foundTodo && completedDays === 30) {
+        nextDayTitleEl.textContent = "太棒啦！300 个字全部学完";
+        nextDayDescEl.textContent = "可以随时点开任意一天的课程复习或玩找字小游戏。";
+        btnContinue.href = "./day1-hanzi.html";
+        btnContinueText.textContent = "重温 Day 1";
+      } else {
+        nextDayTitleEl.textContent =
+          nextDay.count > 0
+            ? `继续 Day ${nextDay.day} · ${nextDay.theme}`
+            : `开启 Day ${nextDay.day} · ${nextDay.theme}`;
+        nextDayDescEl.textContent =
+          nextDay.count > 0
+            ? `这一天已经认识 ${nextDay.count} / 10 个字，点右侧继续学习吧！`
+            : "每天 10 个字：看图画演变成汉字、听温柔女老师讲故事。";
+        btnContinue.href = `./${nextDay.file}`;
+        btnContinueText.textContent = nextDay.count > 0 ? `继续 Day ${nextDay.day}` : `开始 Day ${nextDay.day}`;
+      }
+
+      const q = searchQuery.trim();
+      const visible = enriched.filter((d) => {
+        if (currentFilter === "todo" && d.isDone) return false;
+        if (currentFilter === "done" && !d.isDone) return false;
+        if (!q) return true;
+        return (
+          d.theme.includes(q) ||
+          `day${d.day}`.includes(q.toLowerCase()) ||
+          `day ${d.day}`.includes(q.toLowerCase()) ||
+          d.chars.some((ch) => ch.includes(q))
+        );
+      });
+
+      gridCountHint.textContent = `显示 ${visible.length} / 30 天课程（蓝点表示已离线缓存）`;
+      daysGrid.innerHTML = "";
+
+      if (visible.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "没有找到匹配的课程或汉字，试试清空筛选或搜索其他字吧。";
+        daysGrid.appendChild(empty);
+        return;
+      }
+
+      visible.forEach((d) => {
+        const card = document.createElement("a");
+        card.className = "day-card" + (d.isDone ? " done" : "");
+        card.href = `./${d.file}`;
+        const isCached = cachedFiles.has(d.file);
+        const pillsHtml = d.chars
+          .map((ch) => {
+            const cls =
+              "char-pill" +
+              (d.learnedSet.has(ch) ? " learned" : "") +
+              (q && ch.includes(q) ? " match" : "");
+            return `<span class="${cls}">${ch}</span>`;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="day-head">
+            <span class="day-num">Day ${d.day}</span>
+            <div class="day-badges">
+              <span class="cache-dot ${isCached ? "cached" : ""}" title="${isCached ? "已离线缓存" : "未离线缓存"}"></span>
+              <span class="day-score ${d.isDone ? "done" : ""}">${d.count} / 10</span>
+            </div>
+          </div>
+          <p class="day-theme">${d.theme}</p>
+          <div class="char-pills">${pillsHtml}</div>
+        `;
+        daysGrid.appendChild(card);
+      });
+    }
+
+    async function refreshCacheStatus() {
+      if (!("caches" in window) || location.protocol === "file:") {
+        cacheSummary.textContent = location.protocol === "file:" ? "本地文件直开模式（无需 PWA 缓存）" : "当前浏览器不支持离线缓存";
+        cacheMeter.style.width = "0%";
+        btnCacheAll.disabled = true;
+        return;
+      }
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const keys = await cache.keys();
+        const hitSet = new Set();
+        keys.forEach((req) => {
+          const name = new URL(req.url).pathname.split("/").pop();
+          if (name) hitSet.add(name);
+        });
+        cachedFiles = hitSet;
+        const cachedDays = DAYS.filter((d) => hitSet.has(d.file)).length;
+        const pct = Math.round((cachedDays / DAYS.length) * 100);
+        cacheMeter.style.width = `${pct}%`;
+        cacheSummary.textContent = `已离线缓存 ${cachedDays} / ${DAYS.length} 天课程`;
+        btnClearCache.style.display = cachedDays > 0 ? "inline-block" : "none";
+        if (cachedDays === DAYS.length) {
+          cacheStatusNote.textContent = "全部 30 天课程与 1500 条语音已缓存到本机，断网也能畅学！";
+        } else {
+          cacheStatusNote.textContent = "打开过的课程会自动缓存；点上方按钮可一次存完约 57 MB 全部课程。";
+        }
+        render();
+      } catch {
+        cacheSummary.textContent = "离线缓存状态读取中";
+      }
+    }
+
+    btnCacheAll.addEventListener("click", async () => {
+      if (!("caches" in window)) return;
+      btnCacheAll.disabled = true;
+      const cache = await caches.open(CACHE_NAME);
+      let done = 0;
+      let failed = 0;
+
+      for (const d of DAYS) {
+        try {
+          const existing = await cache.match(`./${d.file}`);
+          if (!existing) {
+            const res = await fetch(`./${d.file}`, { cache: "no-cache" });
+            if (res.ok) {
+              await cache.put(`./${d.file}`, res);
+            } else {
+              failed += 1;
+            }
+          }
+        } catch {
+          failed += 1;
+        }
+        done += 1;
+        const pct = Math.round((done / DAYS.length) * 100);
+        cacheMeter.style.width = `${pct}%`;
+        cacheSummary.textContent = `正在离线缓存：${done} / ${DAYS.length} 天...`;
+      }
+
+      btnCacheAll.disabled = false;
+      await refreshCacheStatus();
+      if (failed > 0) {
+        cacheStatusNote.textContent = `有 ${failed} 天暂未缓存成功，请确认网络后重试。`;
+      }
+    });
+
+    btnClearCache.addEventListener("click", async () => {
+      if (!("caches" in window)) return;
+      const cache = await caches.open(CACHE_NAME);
+      for (const d of DAYS) {
+        await cache.delete(`./${d.file}`);
+      }
+      await refreshCacheStatus();
+    });
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".seg-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    // Install banner handling (hidden in standalone or dismissed)
+    const isStandalone =
+      window.navigator.standalone === true ||
+      window.matchMedia("(display-mode: standalone)").matches;
+    if (isStandalone || localStorage.getItem("shanque_hide_install_tip") === "1") {
+      installTip.classList.add("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) {
+        installTip.classList.remove("hidden");
+        installText.textContent = "可以将「国学启蒙」安装为桌面应用，全屏学习、离线可用！";
+        btnInstallPwa.style.display = "inline-flex";
+      }
+    });
+
+    btnInstallPwa.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installTip.classList.add("hidden");
+    });
+
+    btnDismissInstall.addEventListener("click", () => {
+      localStorage.setItem("shanque_hide_install_tip", "1");
+      installTip.classList.add("hidden");
+    });
+
+    window.addEventListener("pageshow", () => {
+      render();
+      refreshCacheStatus();
+    });
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    render();
+    refreshCacheStatus();
+  </script>
+</body>
+</html>
